@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 副业图谱 — TOMOAI</title>
+  <meta name="description" content="TOMOAI 整理的 AI 副业方向科普索引。按难度星级排列，说明基础玩法、适合人群与前期投入，不承诺收入。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L10 15.5 4.6 18.1l1-6.1L1.2 7.7l6.1-.9z"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top">TOMOAI</a>
+    <nav aria-label="页面导航">
+      <a href="#basics">先弄懂</a>
+      <a href="#profiles">按条件找</a>
+      <a href="#atlas">全部方向</a>
+      <a href="#records">收入记录</a>
+      <a href="#trial">体验卡</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>AI 副业<br>图谱</h1>
+        <p class="hero-lead">给还没做过的人，一张按起步难度排好的方向索引。不教操作，只帮你看清自己适合哪一档。</p>
+        <a class="primary-btn" href="#profiles">从我的条件开始</a>
+        <p class="hero-stat"><span id="stat-count">30</span> 个方向　<span id="stat-records">17</span> 条匿名记录　五档难度</p>
+      </div>
+      <div class="hero-visual">
+        <div class="ladder" id="ladder" aria-label="按难度星级跳转"></div>
+        <div class="qr-strip">
+          <img src="assets/trial-qr.png" alt="三天体验卡二维码" width="104" height="107">
+          <div>
+            <strong>扫码领 3 天体验卡</strong>
+            <p>免费，先了解再决定</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section basics" id="basics">
+      <div class="wrap">
+        <h2 class="section-title">先弄懂这件事</h2>
+        <div class="basis-grid">
+          <div><h3>它是什么</h3><p>用 AI 把出稿、配图、整理资料这类活儿提速，再交给具体的人或平台换取报酬。</p></div>
+          <div><h3>谁适合看</h3><p>从完全没接触过、预算为零，到有职业积累想换一种变现方式，都能在这里找到对应的档位。</p></div>
+          <div><h3>怎么读</h3><p>每项按一星到五星评难度，默认从低到高。星越少，起步需要的钱、设备和技术越少。</p></div>
+          <div><h3>边界在哪</h3><p>这里只做基础科普，不含操作步骤。记录的收入都是他人特定条件下的个案，不作预期，更不是承诺。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section profiles" id="profiles">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">按条件找</h2>
+          <p>选一个最像你的，下方方向表会自动收窄。再点一次取消。</p>
+        </div>
+        <div class="profile-list" id="profile-grid"></div>
+        <p class="profile-status" id="profile-status">当前显示全部方向</p>
+      </div>
+    </section>
+
+    <section class="section atlas" id="atlas">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">全部方向</h2>
+          <p>按难度从低到高排。展开某一行看基础玩法、设备账号与真正卡点。</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="筛选与排序">
+          <div class="filter-group"><span>难度</span><div class="options" id="f-stars"></div></div>
+          <div class="filter-group"><span>每天时间</span><div class="options" id="f-time">
+            <button type="button" class="opt active" data-val="all">不限</button>
+            <button type="button" class="opt" data-val="1">1 小时左右</button>
+            <button type="button" class="opt" data-val="2">1 至 2 小时</button>
+            <button type="button" class="opt" data-val="3">2 小时以上</button>
+          </div></div>
+          <div class="filter-group"><span>启动钱</span><div class="options" id="f-money">
+            <button type="button" class="opt active" data-val="all">不限</button>
+            <button type="button" class="opt" data-val="0">0 元起</button>
+            <button type="button" class="opt" data-val="low">需少量订阅</button>
+            <button type="button" class="opt" data-val="high">有资金门槛</button>
+          </div></div>
+          <div class="filter-inline">
+            <label class="search-box"><span>搜项目</span><input type="search" id="search-input" placeholder="简历、PPT、带货"></label>
+            <label class="sort-box"><span>排序</span><select id="sort-select" aria-label="排序方式">
+              <option value="stars">难度从低到高</option>
+              <option value="stars-desc">难度从高到低</option>
+              <option value="daily">每天时间从少到多</option>
+              <option value="name">按名称</option>
+            </select></label>
+            <button type="button" class="reset-btn" id="reset-all">重置</button>
+          </div>
+        </div>
+
+        <div class="result-meta" id="result-count"></div>
+        <div id="tier-list"></div>
+        <p class="empty" id="empty" hidden>没有符合当前条件的方向，试着放宽筛选。</p>
+      </div>
+    </section>
+
+    <section class="section records" id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">收入记录</h2>
+          <p>单做某个方向，曾有人做到过什么数字。全部用 A、B、C、D 代号，不写姓名、账号和时间。成功记录与 0 成交一并列出。</p>
+        </div>
+        <div class="records-grid" id="records-grid"></div>
+      </div>
+    </section>
+
+    <section class="section boundaries" id="boundaries">
+      <div class="wrap">
+        <h2 class="section-title">口径边界</h2>
+        <div class="bound-grid" id="boundaries-grid"></div>
+      </div>
+    </section>
+
+    <section class="trial" id="trial">
+      <div class="wrap trial-inner">
+        <div>
+          <h2>先试三天，再决定方向</h2>
+          <p>从一星、两星里挑一个和你条件对得上的，先把一次完整交付跑通。想先感受一下，扫码领三天体验卡，不花钱，合适再继续。</p>
+        </div>
+        <div class="qr-strip qr-strip-trial">
+          <img src="assets/trial-qr.png" alt="三天体验卡二维码" width="112" height="115">
+          <div>
+            <strong>3 天体验卡</strong>
+            <p>扫码即可领取<br>免费，先了解再决定</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <p><strong>TOMOAI</strong> 整理 · 公开基础科普</p>
+        <nav aria-label="页脚导航">
+          <a href="#basics">先弄懂</a>
+          <a href="#profiles">按条件找</a>
+          <a href="#atlas">全部方向</a>
+          <a href="#records">收入记录</a>
+          <a href="#trial">体验卡</a>
+        </nav>
+      </div>
+      <p class="legal">本页收入数字均为他人特定条件下的个案，不构成收益承诺或可复现预期。平台规则、类目准入与工具版本会变化，动手前请自行核对。</p>
+      <div class="foot-wordmark" aria-hidden="true">TOMOAI</div>
+    </div>
+  </footer>
+
+  <script src="data/atlas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
