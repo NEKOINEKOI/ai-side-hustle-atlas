@@ -56,7 +56,7 @@ button { cursor: pointer; }
 }
 .hero-copy h1 {
   margin: 0;
-  font-size: clamp(54px, 6.6vw, 96px); font-weight: 900; line-height: 1.06;
+  font-size: clamp(54px, 6.6vw, 96px); font-weight: 700; line-height: 1.06;
   letter-spacing: -0.045em; color: var(--ink);
 }
 .hero-lead {
@@ -80,9 +80,9 @@ button { cursor: pointer; }
   width: var(--w); min-width: 260px; text-align: left;
   padding: 14px 18px; border: 0; border-radius: 4px;
   background: var(--rung-bg); color: var(--rung-fg);
-  transition: width 220ms ease;
+  transition: transform 180ms ease;
 }
-.rung:hover { width: min(100%, calc(var(--w) + 7%)); }
+.rung:hover { transform: translateX(8px); }
 .rung-num {
   font-family: var(--font-num); font-weight: 700; font-size: 30px; line-height: 1;
   letter-spacing: -0.03em;
@@ -262,7 +262,7 @@ button { cursor: pointer; }
   .hero-copy h1 { font-size: clamp(48px, 13vw, 72px); }
   .hero-lead { max-width: none; }
   .rung { --w: 100% !important; min-width: 0; grid-template-columns: 44px 1fr auto; padding: 12px 14px; gap: 10px; }
-  .rung:hover { width: 100%; }
+  .rung:hover { transform: none; }
   .rung-num { font-size: 24px; }
   .profile-list, .records-grid { grid-template-columns: 1fr; }
   .basis-grid, .bound-grid { grid-template-columns: 1fr; gap: 22px; }
