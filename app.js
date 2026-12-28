@@ -12,7 +12,7 @@
 
   function timeLevel(p) {
     if (p.daily.indexOf("5–10 分钟") >= 0 || p.daily.indexOf("0.5") >= 0 || p.daily.indexOf("约 1 小时") >= 0) return 1;
-    if (p.daily.indexOf("1–2 小时") >= 0) return 2;
+    if (/1–2 小时|约 2 小时$/.test(p.daily)) return 2;
     return 3;
   }
   function moneyLevel(p) {
@@ -23,24 +23,24 @@
   function dailyMinutes(p) {
     if (p.daily.indexOf("5–10 分钟") >= 0) return 10;
     const m = p.daily.match(/(\d+(?:\.\d+)?)/);
-    const h = m ? parseFloat(m[1]) : 2;
+    const h = m ? parseFloat(m[1]) : Infinity;
     return p.daily.indexOf("分钟") >= 0 ? h : Math.round(h * 60);
   }
 
   function renderLadder() {
     const short = {
-      1: "零起步，先跑通",
-      2: "靠作品与交付",
-      3: "长期输出或专业底子",
-      4: "技术、资金或供应链",
-      5: "资源与长期积累"
+      1: "零基础起步",
+      2: "靠作品接单",
+      3: "需要专业积累",
+      4: "技术或资金投入",
+      5: "行业资源整合"
     };
     $("ladder").innerHTML = D.tiers.map((t) => {
       const count = D.projects.filter((p) => p.stars === t.stars).length;
       return `<button type="button" class="rung" data-stars="${t.stars}">
         <span class="rung-num">${t.stars}</span>
-        <span class="rung-text"><strong>${esc(short[t.stars])}</strong><small>难度 ${t.stars} 星</small></span>
-        <span class="rung-count">${count} 个方向</span>
+        <span class="rung-text"><strong>${esc(short[t.stars])}</strong><small>${t.stars} 星 · ${count} 个方向</small></span>
+        <span class="rung-count">↘</span>
       </button>`;
     }).join("");
     $("ladder").addEventListener("click", (e) => {
@@ -63,8 +63,6 @@
         <span class="cond-bar" aria-hidden="true"></span>
         <span>
           <span class="cond-name">${esc(p.name)}</span>
-          <span class="cond-desc">${esc(p.desc)}</span>
-          <span class="cond-avoid">${esc(p.avoid)}</span>
         </span>
       </button>`).join("");
     $("profile-grid").addEventListener("click", (e) => {
@@ -81,8 +79,6 @@
       el.classList.toggle("active", on);
       el.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    const p = D.profiles.find((x) => x.id === state.profile);
-    $("profile-status").textContent = p ? "已选：" + p.name + "，下方方向表已收窄" : "当前显示全部方向";
   }
 
   function syncOptions(id, val) {
@@ -90,7 +86,7 @@
   }
   function renderStarChips() {
     $("f-stars").innerHTML = ["all", 1, 2, 3, 4, 5].map((v) => {
-      const label = v === "all" ? "不限" : starsSvg(v);
+      const label = v === "all" ? "不限" : v + " 星";
       return `<button type="button" class="opt${v === "all" ? " active" : ""}" data-val="${v}" aria-label="${v === "all" ? "不限难度" : v + " 星"}">${label}</button>`;
     }).join("");
   }
@@ -117,38 +113,52 @@
   }
 
   function filtered() {
-    const q = state.q.toLowerCase();
+    const normalize = (text) => text.toLowerCase().replace(/\s+/g, "");
+    const q = normalize(state.q);
     return D.projects.filter((p) => {
       if (state.profile && p.profiles.indexOf(state.profile) < 0) return false;
       if (state.stars !== "all" && p.stars !== Number(state.stars)) return false;
       if (state.time !== "all" && String(timeLevel(p)) !== state.time) return false;
       if (state.money !== "all" && moneyLevel(p) !== state.money) return false;
       if (q) {
-        const hay = [p.name, p.cat, p.what, p.how, p.who, p.bar].join(" ").toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
+        if (q === "海外") return Boolean(p.overseas);
+        const fields = [p.name, p.cat, p.what, p.how, p.who, p.pay, p.result];
+        if (p.cat === "商业绘画与设计") fields.push("AI绘画", "AI设计");
+        if (p.cat === "3D 建模") fields.push("AI建模", "AI 3D建模", "三维建模");
+        if (p.cat === "3D 建模" && p.id !== "shop-3d") fields.push("3D打印");
+        if (p.id === "figure") fields.push("AI手办", "3D手办");
+        if (p.cat === "AI 硬件") fields.push("智能硬件");
+        if (p.id === "ai-phone") fields.push("AI手机");
+        if (p.id === "desk-gadget") fields.push("代码养鱼", "电子鱼缸", "圆盘", "圆屏小游戏", "AI小硬件");
+        if (p.id === "xianyu") {
+          const services = ["接单", "AI接单", "AI服务", "文案代写", "代写", "PPT", "Excel", "AI绘画", "AI出图", "远程安装", "远程安装WorkBuddy", "电子资料"];
+          fields.push("咸鱼", ...services, ...services.map(service => "闲鱼" + service), ...services.map(service => "咸鱼" + service));
+        }
+        if (p.id === "mini-program" || p.id === "wx-tool") fields.push("AI小程序");
+        if (p.id === "mini-game" || p.id === "steam") fields.push("AI小游戏开发");
+        if (p.id === "train") fields.push("企业培训讲师", "企培讲师");
+        if (p.id === "local-leads") fields.push("AI实体店引流营销", "AI实体店营销", "实体店获客", "门店引流", "门店营销", "同城引流", "本地生活", "同城获客", "探店代运营");
+        if (p.id === "dianping") fields.push("本地生活", "点评");
+        if (p.id === "ip") fields.push("个人IP", "垂直账号");
+        if (p.id === "n8n") fields.push("跨系统自动化工作流");
+        if (p.id === "b2b-leads") fields.push("To B", "B端服务");
+        if (p.id === "xhs-shop") fields.push("小红书实物商品", "小红书实物产品");
+        if (p.id === "xhs-files") fields.push("小红书虚拟产品", "小红书虚拟资料");
+        if (!fields.some((field) => field && normalize(field).includes(q))) return false;
       }
       return true;
     }).sort((a, b) => {
       if (state.sort === "stars-desc") return b.stars - a.stars || a.name.localeCompare(b.name, "zh-CN");
       if (state.sort === "daily") return dailyMinutes(a) - dailyMinutes(b) || a.stars - b.stars;
       if (state.sort === "name") return a.name.localeCompare(b.name, "zh-CN");
-      return a.stars - b.stars || dailyMinutes(a) - dailyMinutes(b) || a.name.localeCompare(b.name, "zh-CN");
+      return a.stars - b.stars || Number(!!a.overseas) - Number(!!b.overseas) || Number(!!a.estimate) - Number(!!b.estimate);
     });
-  }
-
-  function caseBadges(p) {
-    if (!p.cases.length) return '<span>暂无可核对的公开收入记录</span>';
-    const badges = p.cases.map((code) => {
-      const c = D.cases.find((x) => x.code === code);
-      const neg = c && (c.note.indexOf("负面对照") >= 0 || c.amount.indexOf("0 单") >= 0);
-      return `<a class="case-badge${neg ? " neg" : ""}" href="#rec-${code}" title="${esc(c ? c.project : code)}">${code}</a>`;
-    }).join("");
-    return `<span>收入记录代号：</span>${badges}`;
   }
 
   function renderProjects() {
     const list = filtered();
-    $("result-count").textContent = `共 ${list.length} 个方向 / 全部 ${D.projects.length} 个`;
+    $("result-count").hidden = !list.length || list.length === D.projects.length;
+    $("result-count").textContent = $("result-count").hidden ? "" : `找到 ${list.length} 个项目`;
     $("empty").hidden = list.length > 0;
     const groups = [];
     list.forEach((p) => {
@@ -160,13 +170,11 @@
     else groups.sort((a, b) => a.stars - b.stars);
 
     $("tier-list").innerHTML = groups.map((g) => {
-      const tier = D.tiers.find((t) => t.stars === g.stars);
       return `<div class="tier-block" data-stars="${g.stars}">
         <div class="tier-rail">
           <div class="tier-rail-num">${g.stars}</div>
           ${starsSvg(g.stars)}
           <h3>${g.stars} 星 · ${g.items.length} 个方向</h3>
-          <p>${esc(tier.desc)}</p>
         </div>
         <div class="project-list">
           ${g.items.map((p) => `
@@ -175,20 +183,19 @@
                 <span class="entry-name-row"><span class="entry-name">${esc(p.name)}</span><span class="entry-cat">${esc(p.cat)}</span></span>
                 <svg class="entry-chevron" aria-hidden="true"><use href="#chevron"/></svg>
                 <span class="entry-what">${esc(p.what)}</span>
+                <span class="entry-income"${p.estimate ? ` title="${esc(p.estimate)}"` : ""}>预估收入 · ${esc(p.result)}</span>
                 <span class="entry-tags">
-                  <span><b>启动钱</b>${esc(p.money)}</span>
-                  <span><b>每天</b>${esc(p.daily)}</span>
+                  <span><b>启动资金</b>${esc(p.money)}</span>
+                  <span><b>${p.daily.startsWith("按") ? "时间" : "每天"}</b>${esc(p.daily)}</span>
                   <span><b>适合</b>${esc(p.who)}</span>
                 </span>
               </summary>
               <div class="entry-detail">
                 <div class="detail-rows">
+                  <p><span>赚钱方式</span>${esc(p.pay)}</p>
                   <p><span>基础玩法</span>${esc(p.how)}</p>
                   <p><span>设备账号</span>${esc(p.device)}；${esc(p.account)}</p>
-                  <p><span>反馈节奏</span>${esc(p.pace)}</p>
-                  <p><span>真正卡点</span>${esc(p.bar)}</p>
                 </div>
-                <div class="entry-cases">${caseBadges(p)}</div>
               </div>
             </details>`).join("")}
         </div>
@@ -196,30 +203,10 @@
     }).join("");
   }
 
-  function renderRecords() {
-    $("records-grid").innerHTML = D.cases.map((c) => {
-      const neg = c.note.indexOf("负面对照") >= 0 || c.amount.indexOf("0 单") >= 0;
-      return `<article class="record-item${neg ? " neg" : ""}" id="rec-${c.code}">
-        <div class="record-head"><span class="record-code">${c.code}</span><span class="record-proj">${esc(c.project)}</span></div>
-        <p class="record-amount">${esc(c.amount)}</p>
-        <p class="record-metric">${esc(c.metric)}</p>
-        <p class="record-note">${esc(c.note)}</p>
-      </article>`;
-    }).join("");
-  }
-
-  function renderBoundaries() {
-    $("boundaries-grid").innerHTML = D.boundaries.map((b) => `
-      <div class="bound-row"><h3>${esc(b.k)}</h3><p>${esc(b.v)}</p></div>`).join("");
-  }
-
-  $("stat-count").textContent = D.projects.length;
-  $("stat-records").textContent = D.cases.length;
+  $("project-total").textContent = D.projects.length;
   renderLadder();
   renderProfiles();
   renderStarChips();
   bindFilters();
   renderProjects();
-  renderRecords();
-  renderBoundaries();
 })();
