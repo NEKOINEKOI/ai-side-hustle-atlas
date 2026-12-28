@@ -6,7 +6,7 @@
 
 直达页面里的各个板块：
 
-- [按兴趣和技能找方向](https://nekoinekoi.github.io/ai-side-hustle-atlas/#profiles)
+- [按自己的情况找方向](https://nekoinekoi.github.io/ai-side-hustle-atlas/#profiles)
 - [全部 100 个方向 · 难度标尺](https://nekoinekoi.github.io/ai-side-hustle-atlas/#atlas)
 
 ## 这个站是什么
@@ -15,14 +15,14 @@
 
 ## 页面上能做什么
 
-- 按兴趣和技能找方向：从简单接单、写作办公、设计、影音、自媒体、电商、实体店推广、企业服务、编程、手办与硬件中选一项，再按时间和启动资金筛选
+- 按自己的情况找方向：选一句符合自己情况的话，再按时间、启动资金和难度筛选
 - 全部项目图谱：支持按难度、每天时间、启动资金、关键词筛选，支持按难度 / 时间 / 名称排序，点条目展开基础玩法与前期投入
 
 ## 维护数据
 
 `data/atlas.js` 中的 `window.ATLAS` 是站点全部数据：
 
-- `profiles`：十类兴趣与技能，一个项目可以属于多类
+- `profiles`：十种个人情况和偏好，一个项目可以属于多类
 - `projects`：方向清单，`stars` 为难度星级（1–5）
 - `tiers`：分档说明。
 
