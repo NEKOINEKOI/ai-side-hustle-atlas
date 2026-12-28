@@ -61,9 +61,8 @@
     $("profile-grid").innerHTML = D.profiles.map((p) => `
       <button type="button" class="cond-item" data-id="${p.id}" aria-pressed="false">
         <span class="cond-bar" aria-hidden="true"></span>
-        <span>
-          <span class="cond-name">${esc(p.name)}</span>
-        </span>
+        <span class="cond-name">${esc(p.name)}</span>
+        <span class="cond-count"></span>
       </button>`).join("");
     $("profile-grid").addEventListener("click", (e) => {
       const btn = e.target.closest(".cond-item");
@@ -116,7 +115,6 @@
     const normalize = (text) => text.toLowerCase().replace(/\s+/g, "");
     const q = normalize(state.q);
     return D.projects.filter((p) => {
-      if (state.profile && p.profiles.indexOf(state.profile) < 0) return false;
       if (state.stars !== "all" && p.stars !== Number(state.stars)) return false;
       if (state.time !== "all" && String(timeLevel(p)) !== state.time) return false;
       if (state.money !== "all" && moneyLevel(p) !== state.money) return false;
@@ -156,7 +154,12 @@
   }
 
   function renderProjects() {
-    const list = filtered();
+    const matches = filtered();
+    document.querySelectorAll(".cond-item").forEach((btn) => {
+      const count = matches.filter((p) => p.profiles.includes(btn.dataset.id)).length;
+      btn.querySelector(".cond-count").textContent = count + " 项";
+    });
+    const list = state.profile ? matches.filter((p) => p.profiles.includes(state.profile)) : matches;
     $("result-count").hidden = !list.length || list.length === D.projects.length;
     $("result-count").textContent = $("result-count").hidden ? "" : `找到 ${list.length} 个项目`;
     $("empty").hidden = list.length > 0;
