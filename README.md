@@ -1,5 +1,9 @@
 # AI 副业图谱 · TOMOAI
 
+<!-- TOMOAI:LANG:BEGIN -->
+**中文** · [English](README.en.md)
+<!-- TOMOAI:LANG:END -->
+
 **在线直接浏览：https://nekoinekoi.github.io/ai-side-hustle-atlas/**
 
 不用下载、不用安装、不用本地起服务，浏览器打开上面的网址就能看。本地预览可直接打开 index.html。
@@ -33,3 +37,25 @@
 ## 免责
 
 星级只反映起步难度，预算和时间为估算。平台规则、类目准入与工具版本会变化，动手前请自行核对。
+
+<!-- TOMOAI:FOOTER:BEGIN -->
+---
+
+## 关于作者与许可
+
+我是智井（TOMOAI），AI 自媒体博主，运营微信公众号「智井AI」与同名视频号，内容以 AI 工具测评和实战方法为主。
+
+本项目及 TOMOAI 其他开放项目**仅供个人学习与自用，禁止商用**（包括但不限于销售、出租、集成进付费产品、对外提供有偿服务、在商业环境中使用）。第三方依赖、工具与素材遵循各自许可。完整条款见 [LICENSE](LICENSE)。
+
+<div align="center">
+
+| 微信公众号 · 智井AI | 微信视频号 · 智井AI |
+| :---: | :---: |
+| <img src="assets/brand/wechat-public-account.png" alt="智井AI 公众号二维码" width="220" /> | <img src="assets/brand/video-channel.png" alt="智井AI 视频号二维码" width="220" /> |
+
+扫码关注，获取 AI 工具测评与实战更新。项目对你有帮助，可以给个 Star。
+
+[@NEKOINEKOI](https://github.com/NEKOINEKOI) · 智井AI · TOMOAI
+
+</div>
+<!-- TOMOAI:FOOTER:END -->
